@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הטעמים של המשפחה שלי — איתן מנצור</title>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream:   #FFF9F0;
+    --terra:   #E8612A;
+    --gold:    #F5B541;
+    --olive:   #6B9E5E;
+    --brown:   #3D2B1F;
+    --light:   #FFF3E0;
+    --card:    #FFFFFF;
+    --shadow:  rgba(61,43,31,0.12);
+    --border:  #F0E0C8;
+    --step-line: #F5B541;
+    --font:    'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
+  }
+  html { font-family: var(--font); background: var(--cream); color: var(--brown); scroll-behavior: smooth; }
+  body { min-height: 100vh; }
+  img { display: block; width: 100%; object-fit: cover; border-radius: 12px; }
+  video { display: block; width: 100%; border-radius: 12px; background: #000; }
+
+  /* ── Nav ── */
+  .site-header {
+    background: var(--terra);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.18);
+  }
+  .site-title {
+    text-align: center;
+    padding: 14px 20px 6px;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .site-subtitle { text-align: center; color: #ffd5be; font-size: 0.82rem; padding-bottom: 8px; }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 16px 10px;
+    flex-wrap: wrap;
+  }
+  nav button {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+    padding: 7px 18px;
+    font-size: 0.88rem;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+  }
+  nav button:hover { background: rgba(255,255,255,0.28); }
+  nav button.active {
+    background: #fff;
+    color: var(--terra);
+    border-color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  /* ── Tab Pages ── */
+  .tab-page { display: none; padding: 36px 20px 60px; max-width: 1100px; margin: 0 auto; }
+  .tab-page.active { display: block; }
+
+  /* ── Hero ── */
+  .hero {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 36px;
+    background: var(--brown);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    max-height: 420px;
+  }
+  .hero-grid img { height: 420px; border-radius: 0; }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(61,43,31,0.75) 0%, transparent 55%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 32px 36px;
+    color: #fff;
+  }
+  .hero-overlay h1 { font-size: 2.4rem; font-weight: 800; line-height: 1.2; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+  .hero-overlay p { font-size: 1.05rem; margin-top: 6px; opacity: 0.9; }
+
+  /* ── Intro text ── */
+  .intro-section { margin-bottom: 36px; }
+  .intro-section p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #4a3525;
+    margin-bottom: 16px;
+    background: var(--card);
+    padding: 20px 24px;
+    border-radius: 14px;
+    border-right: 5px solid var(--gold);
+    box-shadow: 0 2px 10px var(--shadow);
+  }
+
+  /* ── Section headings ── */
+  .section-heading {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--terra);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-heading span { font-size: 1.4rem; }
+
+  /* ── Photo gallery strip ── */
+  .photo-strip {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .photo-strip.cols-2 { grid-template-columns: 1fr 1fr; }
+  .photo-strip.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .photo-strip.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .photo-strip img { height: 380px; }
+  .photo-strip.tall img { height: 380px; }
+
+  /* ── Dish card ── */
+  .dish-card {
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 4px 24px var(--shadow);
+    margin-bottom: 36px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .dish-card-header {
+    position: relative;
+  }
+  .dish-photos { display: grid; gap: 3px; }
+  .dish-photos.p1 { grid-template-columns: 1fr; }
+  .dish-photos.p2 { grid-template-columns: 1fr 1fr; }
+  .dish-photos.p3 { grid-template-columns: 1fr 1fr 1fr; }
+  .dish-photos.p4 { grid-template-columns: 1fr 1fr 2fr; }
+  .dish-photos img { height: 380px; border-radius: 0; }
+  .dish-photos video { height: 380px; border-radius: 0; }
+  .dish-name {
+    position: absolute;
+    bottom: 0; right: 0; left: 0;
+    background: linear-gradient(to top, rgba(61,43,31,0.85), transparent);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    padding: 18px 24px 14px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .dish-body { padding: 24px; }
+
+  /* ── Story callout ── */
+  .story-box {
+    background: linear-gradient(135deg, #FFF8E7, #FFF0D0);
+    border-radius: 14px;
+    padding: 22px 24px 22px 20px;
+    margin-bottom: 24px;
+    border-right: 4px solid var(--gold);
+    position: relative;
+  }
+  .story-box::before {
+    content: '\201C';
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.35;
+    position: absolute;
+    top: -10px;
+    left: 14px;
+    line-height: 1;
+    font-family: Georgia, serif;
+  }
+  .story-box p {
+    font-size: 0.97rem;
+    line-height: 1.85;
+    color: #5a3d28;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 10px;
+  }
+  .story-box p:last-child { margin-bottom: 0; }
+
+  /* ── Recipe layout ── */
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 680px) { .recipe-grid { grid-template-columns: 1fr; } }
+
+  .ingredients-box h4, .steps-box h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--terra);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ingredients-box h4::before { content: ''; display: inline-block; width: 4px; height: 18px; background: var(--terra); border-radius: 2px; }
+  .steps-box h4::before { content: ''; display: inline-block; width: 4px; height: 18px; background: var(--olive); border-radius: 2px; }
+
+  /* Ingredients pills */
+  .ingredients-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    background: var(--light);
+    border: 1.5px solid var(--gold);
+    color: var(--brown);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .pill.green { background: #EFF7EC; border-color: var(--olive); }
+  .pill.terra { background: #FFF0E8; border-color: var(--terra); }
+
+  /* Ingredient group label */
+  .ing-group {
+    width: 100%;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--terra);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 8px;
+    margin-bottom: 2px;
+  }
+
+  /* Steps timeline */
+  .steps-timeline { position: relative; padding-right: 0; }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 17px;
+    top: 34px;
+    width: 2px;
+    height: calc(100% - 10px);
+    background: var(--step-line);
+    opacity: 0.4;
+  }
+  .step-num {
+    width: 34px;
+    height: 34px;
+    background: var(--gold);
+    color: var(--brown);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(245,181,65,0.4);
+  }
+  .step-text {
+    background: #FAFAFA;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    flex: 1;
+    color: var(--brown);
+  }
+
+  /* Sub-section divider */
+  .sub-section {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border);
+  }
+  .sub-section h5 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--olive);
+    margin-bottom: 10px;
+  }
+
+  /* ── Holiday section ── */
+  .holiday-intro {
+    background: linear-gradient(135deg, var(--terra), #c44c1e);
+    color: #fff;
+    border-radius: 18px;
+    padding: 28px 32px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .holiday-intro h2 { font-size: 1.6rem; margin-bottom: 10px; }
+  .holiday-intro p { font-size: 0.97rem; line-height: 1.8; opacity: 0.93; }
+
+  .holiday-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+  .holiday-mini-card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 3px 14px var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .holiday-mini-card img { height: 140px; }
+  .holiday-mini-card .hmc-body { padding: 12px 14px; }
+  .holiday-mini-card .hmc-name { font-size: 1rem; font-weight: 700; color: var(--terra); }
+  .holiday-mini-card .hmc-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .holiday-mini-card .pill { font-size: 0.75rem; padding: 3px 10px; }
+
+  /* Custom box */
+  .custom-box {
+    background: linear-gradient(135deg, #E8F5E3, #D4ECC8);
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 28px;
+    border-right: 5px solid var(--olive);
+  }
+  .custom-box h3 { color: var(--olive); font-size: 1.3rem; margin-bottom: 12px; }
+  .custom-box p { font-size: 0.95rem; line-height: 1.85; color: #3a5a2f; margin-bottom: 10px; }
+  .custom-box ol { padding-right: 20px; }
+  .custom-box ol li { font-size: 0.93rem; line-height: 1.8; color: #3a5a2f; margin-bottom: 4px; }
+
+  /* Soups tab card grid */
+  .soup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .soup-ref-card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 3px 14px var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .soup-ref-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px var(--shadow); }
+  .soup-ref-card img { height: 180px; }
+  .soup-ref-card .src-body { padding: 14px 16px; }
+  .soup-ref-card .src-name { font-size: 1.1rem; font-weight: 700; color: var(--terra); }
+  .soup-ref-card .src-origin { font-size: 0.8rem; color: #888; margin-top: 4px; }
+  .soup-ref-card .src-tag { display: inline-block; margin-top: 10px; background: var(--light); border: 1.5px solid var(--gold); border-radius: 20px; padding: 3px 12px; font-size: 0.78rem; font-weight: 600; color: var(--brown); }
+
+  /* Closing gallery */
+  .closing-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 24px 0;
+  }
+  .closing-gallery img { height: 170px; }
+  .closing-video { margin: 24px 0; }
+
+  /* Conclusion */
+  .conclusion {
+    background: linear-gradient(135deg, var(--brown), #5a3a26);
+    color: #fff;
+    border-radius: 20px;
+    padding: 36px 40px;
+    text-align: center;
+    margin-top: 36px;
+  }
+  .conclusion p { font-size: 1rem; line-height: 1.9; opacity: 0.93; margin-bottom: 14px; }
+  .conclusion p:last-child { margin-bottom: 0; font-weight: 600; font-size: 1.05rem; opacity: 1; }
+
+  /* Fast on/off animation */
+  .tab-page { animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-grid img:last-child { display: none; }
+    .hero-overlay h1 { font-size: 1.6rem; }
+    .dish-photos.p2, .dish-photos.p3, .dish-photos.p4 { grid-template-columns: 1fr 1fr; }
+    .photo-strip.cols-3, .photo-strip.cols-4 { grid-template-columns: 1fr 1fr; }
+    .closing-gallery { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-title">הטעמים של המשפחה שלי</div>
+  <div class="site-subtitle">עבודתו של איתן מנצור</div>
+  <nav>
+    <button class="active" onclick="showTab('intro')">הקדמה</button>
+    <button onclick="showTab('savta')">מבית סבא וסבתא</button>
+    <button onclick="showTab('home')">מהבית שלנו</button>
+    <button onclick="showTab('soups')">מרקים ותבשילים</button>
+    <button onclick="showTab('holidays')">חגים ומנהגים</button>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════════
+     TAB 1 — הקדמה
+══════════════════════════════════════════ -->
+<div id="tab-intro" class="tab-page active">
+
+  <div class="hero">
+    <div class="hero-grid">
+      <img src="תמונה מספר 1.jpg" alt="משפחה">
+      <img src="תמונה מספר 13.jpg" alt="משפחה">
+    </div>
+    <div class="hero-overlay">
+      <h1>הטעמים של המשפחה שלי</h1>
+      <p>עבודתו של איתן מנצור</p>
+    </div>
+  </div>
+
+  <div class="intro-section">
+    <p>האוכל אצלנו במשפחה הוא הרבה יותר מצורך יומיומי – הוא הלב של הבית. דרך האוכל אנחנו נפגשים, מדברים, צוחקים ומבלים יחד. הארוחות המשפחתיות הן רגעים קבועים שמחברים בינינו, וההכנות אליהן הן חוויה בפני עצמה – כולם משתתפים, עוזרים, טועמים, ולפעמים גם מתווכחים מי הכין הכי טעים. אמי מאוד אוהבת לבשל ולאפות והדביקה את כולם באהבה הזו, כך שכולנו יודעים לבשל ולאפות וגם נהנים מזה.</p>
+    <p>החלטתי ליצור את ספר המתכונים הזה מתוך רצון לשמר לא רק את הטעמים, אלא גם את הזיכרונות שלנו ושלי בתור ילד, זו בעצם המסורת שלנו ואיתם הסיפורים שעוברים מדור לדור. יש מאכלים שהגיעו מהסבים והסבתות ונשארו חלק בלתי נפרד מהבית, ויש מאכלים חדשים שהצטרפו עם השנים והפכו גם הם למסורת.</p>
+    <p>האוכל עבורנו הוא דרך לבטא אהבה, להשקיע אחד בשני וליצור רגעים משותפים. דרך הספר הזה רציתי לשמור על כל זה – גם את המתכונים וגם את התחושות שמאחוריהם.</p>
+  </div>
+
+  <div class="photo-strip cols-2" style="max-width:70%;margin-left:auto;margin-right:auto;">
+    <img src="תמונה מספר 41.jpeg" alt="משפחה" style="height:auto;max-height:340px;object-fit:contain;background:var(--cream);">
+    <img src="תמונה מספר 40.jpeg" alt="משפחה" style="height:auto;max-height:340px;object-fit:contain;background:var(--cream);">
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 2 — מבית סבא וסבתא
+══════════════════════════════════════════ -->
+<div id="tab-savta" class="tab-page">
+
+  <h2 class="section-heading"><span>🏠</span> מאכלים מבית סבא וסבתא</h2>
+
+  <div class="photo-strip cols-2" style="margin-bottom:32px;">
+    <img src="תמונה מספר 24.jpeg" alt="סבא וסבתא">
+    <img src="תמונה מספר 6.jpeg?v=2" alt="סבא וסבתא">
+  </div>
+
+  <!-- מרק שעועית ואורז -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p1"><img src="תמונה מספר 25.jpeg" alt="מרק שעועית ואורז"></div>
+      <div class="dish-name">מרק שעועית ואורז</div>
+    </div>
+    <div class="dish-body">
+      <div class="story-box">
+        <p>השעועית היא הרבה יותר מתבשיל – היא חלק מהלב של המשפחה שלנו. זהו מאכל טורקי שעובר מדור לדור, ואין יום שישי אחד שבו לא מכינים אותו.</p>
+        <p>כשסבא וסבתא היו בחיים, אמא הייתה מגיעה אליהם כל יום שישי ולוקחת קופסאות מלאות בשעועית של סבתא. לפעמים היינו מגיעים כולנו, יושבים יחד סביב השולחן ואוכלים את התבשיל החם.</p>
+        <p>הייחוד במנה הזו הוא שלכל אחד יש את הדרך שלו לאכול אותה – יש שמערבבים את המרק עם האורז, יש שמעדיפים להפריד, ויש כאלה שאוהבים בעיקר את הרוטב. גם היום, אמא ממשיכה להכין את השעועית כל יום שישי – וככה הטעם והזיכרונות ממשיכים הלאה.</p>
+      </div>
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="pill">2 כוסות שעועית (מושרת לילה)</span>
+            <span class="pill">עוף / בשר / עצמות</span>
+            <span class="pill">תפוחי אדמה</span>
+            <span class="pill">3 כפות רסק עגבניות</span>
+            <span class="pill green">תבלין מעורב</span>
+            <span class="pill green">חצי כפית קינמון</span>
+            <span class="pill green">מלח</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">משרים את השעועית במים למשך לילה.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מבשלים את השעועית במים עד לריכוך.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מוסיפים עוף, בשר, עצמות ותפוחי אדמה.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מבשלים כשעה וחצי עד שהכול מתרכך.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">מוסיפים רסק עגבניות ותבלינים.</div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-text">ממשיכים לבשל עד שהמרק מסמיך.</div></div>
+            <div class="step"><div class="step-num">7</div><div class="step-text">מגישים עם אורז לבן.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- סמבוסק -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p2">
+        <img src="תמונה מספר 26.jpeg" alt="סמבוסק">
+        <img src="תמונה מספר 4.png" alt="סמבוסק">
+      </div>
+      <div class="dish-name">סמבוסק</div>
+    </div>
+    <div class="dish-body">
+      <div class="story-box">
+        <p>הסמבוסק הוא אחד המאכלים שתמיד מכינים יחד אצלנו בבית. זה מתחיל מחשק של מישהו, ותוך רגע כולם כבר במטבח – אחד מכין בצק, אחד את המילוי, והשאר ממלאים וסוגרים. ממש עבודת צוות.</p>
+        <p>סבתא תמיד הייתה אומרת "זה לוקח צ'יק צ'ק", גם כשבפועל זה לקח קצת יותר זמן. אבל אולי זה בדיוק מה שעושה את זה מיוחד – לא רק הטעם, אלא הזמן המשותף והרצון לשמח את מי שמבשלים עבורו.</p>
+      </div>
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="ing-group">לבצק</span>
+            <span class="pill">3 כוסות קמח</span>
+            <span class="pill">1¼ כוס מים (ממי החומוס)</span>
+            <span class="pill">1.5 כפות שמרים</span>
+            <span class="pill">1 כפית מלח</span>
+            <span class="pill">מעט סוכר</span>
+            <span class="pill">¼ כוס שמן</span>
+            <span class="ing-group">למילוי</span>
+            <span class="pill terra">2 בצלים קצוצים</span>
+            <span class="pill terra">1 קופסת חומוס</span>
+            <span class="pill green">מלח, כורכום, פפריקה</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">לשים את כל מרכיבי הבצק כ-10 דקות.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מכסים ומתפיחים עד להכפלת הנפח.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מטגנים את הבצל עד להזהבה.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מוסיפים את החומוס והתבלינים, מערבבים ומקררים.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">מחלקים את הבצק לכדורים, פותחים וממלאים.</div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-text">סוגרים היטב ומהדקים עם מזלג.</div></div>
+            <div class="step"><div class="step-num">7</div><div class="step-text">מטגנים בשמן עד להזהבה.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- טבית -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p2">
+        <img src="תמונה מספר 8.jpeg" alt="טבית">
+        <img src="תמונה מספר 3 (2).jpeg" alt="טבית">
+      </div>
+      <div class="dish-name">טבית</div>
+    </div>
+    <div class="dish-body">
+      <div class="story-box">
+        <p>הטבית הוא אחד המאכלים הכי מיוחדים אצלנו במשפחה – תבשיל עיראקי מסורתי שמכינים במיוחד לשבת בבוקר.</p>
+        <p>זה תבשיל שמתבשל לילה שלם בתנור, לאט ובסבלנות, עד שהאורז והעוף מקבלים טעמים עמוקים. החלק הכי מיוחד בו הוא השכבה הפריכה של האורז, ה"חקאקה" – וזה החלק שכולם מחכים לו.</p>
+        <p>גם היום ממשיכים לאכול אותו אצל סבתא, וכל פעם זה מרגיש כמו רגע שלא משתנה – חמים, משפחתי ומלא אהבה.</p>
+      </div>
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="pill">עוף שלם</span>
+            <span class="pill">אורז</span>
+            <span class="pill">מים חמים</span>
+            <span class="pill">2-3 כפות רסק עגבניות</span>
+            <span class="pill green">1 כף כורכום</span>
+            <span class="pill green">1 כפית בהרט</span>
+            <span class="pill green">פפריקה, מלח, פלפל</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">מכינים רוטב: מים חמים עם כל התבלינים ורסק העגבניות.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מביאים לרתיחה ומכניסים את העוף לכ-10 דקות.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מוציאים את העוף.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מוסיפים את האורז לרוטב ומבשלים כ-5 דקות.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">מניחים את העוף מעל האורז.</div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-text">מכניסים לתנור ללילה שלם על 125 מעלות.</div></div>
+            <div class="step"><div class="step-num">7</div><div class="step-text">בבוקר בודקים נוזלים ומוסיפים במידת הצורך.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- קיבה חמד + מרק חמד -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p1"><img src="תמונה מספר 22.jpg" alt="קיבה חמד"></div>
+      <div class="dish-name">קיבה חמד — כופתאות בבצק עם מרק</div>
+    </div>
+    <div class="dish-body">
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים לבצק</h4>
+          <div class="ingredients-pills">
+            <span class="pill">1.5 כוסות קמח</span>
+            <span class="pill">½ כוס מים</span>
+            <span class="pill">2 כפות שמן</span>
+            <span class="pill green">מלח</span>
+          </div>
+          <div style="margin-top:14px">
+          <h4>מצרכים למילוי</h4>
+          <div class="ingredients-pills">
+            <span class="pill terra">250 גרם בשר טחון</span>
+            <span class="pill">פטרוזיליה קצוצה</span>
+            <span class="pill">1 כף שמן</span>
+            <span class="pill green">בהרט, מלח</span>
+          </div>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה לבצק</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">מערבבים את כל המרכיבים עד לקבלת בצק נוח.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">אם הבצק יבש — מוסיפים מים; אם רטוב — מוסיפים קמח.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">נותנים לבצק לנוח כחצי שעה.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מערבבים היטב את מרכיבי המילוי.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">יוצרים עיגולים קטנים מהבצק, ממלאים וסוגרים.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- מרק חמד -->
+      <div class="sub-section">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+          <img src="תמונה מספר 27.jpg" alt="מרק חמד" style="height:160px;">
+        </div>
+        <h5>מרק חמד — המרק שמבשלים את הקיבה בתוכו</h5>
+        <div class="recipe-grid">
+          <div class="ingredients-box">
+            <h4>מצרכים</h4>
+            <div class="ingredients-pills">
+              <span class="pill">עוף</span>
+              <span class="pill">סלרי קצוץ</span>
+              <span class="pill">נענע יבשה</span>
+              <span class="pill">ראש שום כתוש</span>
+              <span class="pill">מלח, לימון</span>
+              <span class="pill">מעט סוכר</span>
+              <span class="pill">2 כפות רסק עגבניות</span>
+            </div>
+          </div>
+          <div class="steps-box">
+            <h4>אופן הכנה</h4>
+            <div class="steps-timeline">
+              <div class="step"><div class="step-num">1</div><div class="step-text">מרתיחים עוף במים ומסננים.</div></div>
+              <div class="step"><div class="step-num">2</div><div class="step-text">מוסיפים מים חדשים ואת שאר המרכיבים.</div></div>
+              <div class="step"><div class="step-num">3</div><div class="step-text">מבשלים כשעה על אש נמוכה.</div></div>
+              <div class="step"><div class="step-num">4</div><div class="step-text">מוסיפים את הקיבה למרק רותח וממשיכים לבשל.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- לחמה בעג'ין -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p3">
+        <img src="תמונה מספר 38 .jpeg" alt="לחמה בעג'ין">
+        <img src="תמונה מספר 28.jpeg" alt="לחמה בעג'ין">
+        <img src="תמונה מספר 7.jpeg" alt="לחמה בעג'ין">
+      </div>
+      <div class="dish-name">לחמה בעג'ין</div>
+    </div>
+    <div class="dish-body">
+      <div class="story-box">
+        <p>לחמה בעג'ין הוא אחד המאכלים האהובים אצלנו בבית וגם המרשימים כשאנחנו מארחים. יש כאלה שקוראים לו "פיצה בולונז", סתם כמשהו מצחיק, כי הם רואים בצק ובשר.</p>
+        <p>זה מאכל פשוט אבל מאוד מיוחד, והשילוב של הבצק עם הבשר המתובל תמיד עובד.</p>
+      </div>
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="ing-group">לבצק</span>
+            <span class="pill">3 כוסות קמח</span>
+            <span class="pill">1.5 כפות שמרים</span>
+            <span class="pill">1 כפית מלח + סוכר</span>
+            <span class="pill">6 כפות שמן</span>
+            <span class="pill">1.5 כוסות מים פושרים</span>
+            <span class="ing-group">למילוי</span>
+            <span class="pill terra">500 גרם בשר טחון</span>
+            <span class="pill terra">1 בצל קצוץ</span>
+            <span class="pill">פטרוזיליה, עגבנייה</span>
+            <span class="pill green">מלח, פלפל, פפריקה</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">לשים את כל מרכיבי הבצק כ-10 דקות.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מכסים ומתפיחים עד להכפלת הנפח.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מטגנים את הבצל עד להזהבה.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מוסיפים בשר, עגבנייה, פטרוזיליה ותבלינים. מקררים.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">פותחים עיגול בצק לעלה דק ומניחים על מחבת חמה.</div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-text">מורחים מעל את תערובת הבשר.</div></div>
+            <div class="step"><div class="step-num">7</div><div class="step-text">מבשלים עד שהתחתית משחימה.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- קובה שוואנדר -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p1"><img src="תמונה מספר 20.jpg" alt="קובה שוואנדר"></div>
+      <div class="dish-name">קובה שוואנדר — מרק סלק עם קובה</div>
+    </div>
+    <div class="dish-body">
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="ing-group">לבצק</span>
+            <span class="pill">2 כוסות סולת</span>
+            <span class="pill">1.5 כוסות מים</span>
+            <span class="pill">2 כפות שמן</span>
+            <span class="pill green">½ כפית מלח</span>
+            <span class="ing-group">למילוי</span>
+            <span class="pill terra">250 גרם בשר טחון</span>
+            <span class="pill terra">בצל קצוץ</span>
+            <span class="pill green">מלח, פלפל, בהרט, פפריקה</span>
+            <span class="ing-group">למרק</span>
+            <span class="pill">סלק טחון</span>
+            <span class="pill">סלרי קצוץ</span>
+            <span class="pill">מלח, סוכר, לימון</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">מערבבים מרכיבי הבצק. מאזנים מרקם. נותנים לנוח כחצי שעה.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מטגנים בצל, מוסיפים בשר ותבלינים. מקררים.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מרתיחים את הסלק, מוסיפים סלרי ותבלינים.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מבשלים המרק כשעה וחצי.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">יוצרים קובות ומוסיפים למרק הרותח.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- פילאף -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p1"><img src="תמונה מספר 5.jpeg" alt="פילאף"></div>
+      <div class="dish-name">פילאף</div>
+    </div>
+    <div class="dish-body">
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="pill">5 בצלים קצוצים</span>
+            <span class="pill">8 גזרים חתוכים</span>
+            <span class="pill terra">קוביות בשר או עוף</span>
+            <span class="pill">אורז (חצי בישול)</span>
+            <span class="pill">1.5 כוסות מים</span>
+            <span class="pill">רבע כוס שמן</span>
+            <span class="pill green">מלח, פלפל, פפריקה, כורכום</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">מטגנים בצל עד להזהבה.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מוסיפים גזר ומבשלים כ-10 דקות.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מבשלים בנפרד בשר או עוף.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מסדרים את הבשר מעל הבצל והגזר.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">מוסיפים אורז חצי מבושל מעל.</div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-text">מערבבים מים עם תבלינים ושמן ושופכים מעל.</div></div>
+            <div class="step"><div class="step-num">7</div><div class="step-text">מכניסים לתנור ל-3–4 שעות על 140 מעלות.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- קוסקוס -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p1"><img src="תמונה מספר 11.jpg" alt="קוסקוס"></div>
+      <div class="dish-name">קוסקוס</div>
+    </div>
+    <div class="dish-body">
+      <div class="story-box">
+        <p>הקוסקוס אצלנו בבית הוא אחד המאכלים הכי אהובים. הריח של המרק עם הירקות מתפשט בכל הבית, וכבר אז מתחילים לחכות לארוחה.</p>
+        <p>השילוב של הקוסקוס הרך עם המרק החם יוצר טעם מיוחד שקשה להסביר – כזה שתמיד משאיר מקום לעוד ביס, גם כשכבר שבעים.</p>
+      </div>
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="ing-group">לקוסקוס</span>
+            <span class="pill">½ קילו סולת</span>
+            <span class="pill">שמן, מים, מלח</span>
+            <span class="ing-group">למרק</span>
+            <span class="pill terra">עוף</span>
+            <span class="pill">גזר, דלעת, סלרי</span>
+            <span class="pill">כרובית, כרוב</span>
+            <span class="pill">תפוח אדמה</span>
+            <span class="pill green">כורכום, פפריקה, מלח</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">שמים סולת בקערה עם גומה באמצע ומוסיפים רבע כוס שמן.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מכניסים למיקרוגל עם כיסוי ל-4 דקות, מוציאים ומערבבים.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מוסיפים כוס מים ומחזירים ל-4 דקות. חוזרים 3 פעמים נוספות (4 כוסות סה"כ).</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">בפעם האחרונה מוסיפים גם מלח. מסננים במסננת קוסקוס.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">מרתיחים עוף, שופכים מים ראשונים, מוסיפים מים חדשים.</div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-text">מוסיפים ירקות ותבלינים. מבשלים כשעה וחצי על אש נמוכה.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- מפרום תפוח אדמה -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p1"><img src="תמונה מספר 10.jpeg" alt="מפרום תפוח אדמה"></div>
+      <div class="dish-name">מפרום תפוח אדמה</div>
+    </div>
+    <div class="dish-body">
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="pill">תפוחי אדמה פרוסים לסנדוויץ'</span>
+            <span class="ing-group">למילוי</span>
+            <span class="pill terra">בשר טחון</span>
+            <span class="pill">ביצה</span>
+            <span class="pill">2 כפות פירורי לחם</span>
+            <span class="pill green">מלח, פלפל, פפריקה</span>
+            <span class="ing-group">לציפוי</span>
+            <span class="pill">ביצה + פירורי לחם</span>
+            <span class="ing-group">לרוטב</span>
+            <span class="pill">מים, רסק עגבניות</span>
+            <span class="pill green">מלח, פלפל, פפריקה</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">מערבבים את כל מצרכי המילוי.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">ממלאים כל פרוסת תפוח אדמה בתערובת הבשר.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">טובלים בביצה ולאחר מכן בפירורי לחם.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מטגנים קלות עד להזהבה.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">מרתיחים את הרוטב, מוסיפים את המפרום המטוגן.</div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-text">מבשלים כשעה על אש נמוכה.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- קובה פטטה -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p1"><img src="תמונה מספר 9.webp" alt="קובה פטטה"></div>
+      <div class="dish-name">קובה פטטה</div>
+    </div>
+    <div class="dish-body">
+      <div class="story-box">
+        <p>מבין כל הקובות זו הקובה האהובה עליי ואני לא מתאפק כשאמי מטגנת אותם — אני חייב לטעום לפני הארוחה.</p>
+      </div>
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="pill">8 תפוחי אדמה</span>
+            <span class="pill green">מלח, פלפל</span>
+            <span class="ing-group">למילוי</span>
+            <span class="pill terra">½ קילו בשר טחון</span>
+            <span class="pill terra">בצל קצוץ</span>
+            <span class="pill">שום כתוש</span>
+            <span class="pill green">מלח, פלפל, פפריקה, כמון</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">מבשלים תפוחי אדמה, מקלפים ומועכים. מתבלים ומקררים.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מטגנים בצל ושום עד להזהבה.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מוסיפים בשר ותבלינים ומבשלים עד מוכן. מקררים.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">לוקחים מתפוח האדמה, משטחים ביד, ממלאים בבשר וסוגרים.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">טובלים בביצה ופירורי לחם.</div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-text">מטגנים עד להזהבה.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 3 — מהבית שלנו
+══════════════════════════════════════════ -->
+<div id="tab-home" class="tab-page">
+
+  <h2 class="section-heading"><span>🍳</span> מתכונים מהבית שלנו</h2>
+
+  <!-- מרק ירקות -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p1"><img src="תמונה מספר 29.jpeg" alt="מרק ירקות"></div>
+      <div class="dish-name">מרק ירקות</div>
+    </div>
+    <div class="dish-body">
+      <div class="story-box">
+        <p>מרק ירקות הוא המאכל האהוב עליי כשקר בחוץ. יש בו משהו פשוט אבל מושלם – כזה שלא נמאס ממנו אף פעם.</p>
+        <p>הריח שלו ממלא את הבית ויוצר תחושה של חום ובית. זה מאכל שמחמם גם את הגוף וגם את האווירה. אני ממש אוהב לאכול אותו עם מלא שקדי מרק ואיטריות.</p>
+      </div>
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="pill terra">עוף</span>
+            <span class="pill">תפוחי אדמה</span>
+            <span class="pill">גזר</span>
+            <span class="pill">שמיר</span>
+            <span class="pill green">מלח</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">מרתיחים עוף כמה דקות ושופכים את המים.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מוסיפים מים חדשים.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מוסיפים ירקות ושמיר. מתבלים במלח.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מבשלים כשעה וחצי על אש נמוכה.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">מומלץ להגיש עם שקדי מרק או איטריות.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- בשר מפורק -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p2">
+        <img src="תמונה מספר 42.jpeg" alt="בשר מפורק">
+        <img src="תמונה מספר 17.jfif?v=2" alt="בשר מפורק">
+      </div>
+      <div class="dish-name">בשר מפורק</div>
+    </div>
+    <div class="dish-body">
+      <div class="story-box">
+        <p>זה המאכל שאבא מכין הכי טוב בעולם, זו המומחיות שלו וזה אחד המאכלים שאני ממש אוהב.</p>
+      </div>
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="pill terra">קוביות בשר כתף</span>
+            <span class="pill">בצל גדול</span>
+            <span class="pill">שום</span>
+            <span class="pill">מים</span>
+            <span class="pill">כף סויה</span>
+            <span class="pill green">מלח, פלפל, פפריקה</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">מטגנים בצל עד להזהבה.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מוסיפים את הבשר וצורבים מכל הצדדים.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מוסיפים תבלינים ורוטב סויה.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מוסיפים מים עד לכיסוי. מביאים לרתיחה ומוסיפים שום.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">מבשלים על אש נמוכה כ-4 שעות.</div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-text">מפרקים את הבשר.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- פתיתים עם חזה עוף -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p1"><img src="תמונה מספר 30.jpeg" alt="פתיתים עם חזה עוף"></div>
+      <div class="dish-name">פתיתים עם חזה עוף</div>
+    </div>
+    <div class="dish-body">
+      <div class="story-box">
+        <p>זה אחד המאכלים הכי קלים ומהירים אצלנו בבית. בלי הרבה מאמץ, ותוך זמן קצר יש ארוחה מוכנה.</p>
+        <p>למרות הפשטות – זה תמיד יוצא טעים, וזה מה שהופך אותו לקבוע אצלנו.</p>
+      </div>
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="pill terra">חזה עוף טחון</span>
+            <span class="pill">פתיתים</span>
+            <span class="pill">שמן זית</span>
+            <span class="pill">מים רותחים</span>
+            <span class="pill">1 כף רסק עגבניות</span>
+            <span class="pill green">מלח, פלפל, כורכום, פפריקה</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">מחממים שמן זית בסיר.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מוסיפים חזה עוף ומבשלים עד שמלבין.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מוסיפים פתיתים, מים רותחים ורסק עגבניות.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מתבלים.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">מכסים ומבשלים כ-15 דקות על אש נמוכה.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- פאי רועים -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p1"><img src="תמונה מספר 15.jfif" alt="פאי רועים"></div>
+      <div class="dish-name">פאי רועים</div>
+    </div>
+    <div class="dish-body">
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="ing-group">לשכבת הבשר</span>
+            <span class="pill terra">בשר טחון</span>
+            <span class="pill">2 בצלים, סלרי, גזר, שום</span>
+            <span class="pill">רסק עגבניות, מים</span>
+            <span class="pill">קורנפלור, שמן</span>
+            <span class="pill green">תבלינים</span>
+            <span class="ing-group">לפירה</span>
+            <span class="pill">תפוחי אדמה</span>
+            <span class="pill">שמן, מים בישול</span>
+            <span class="pill green">מלח, פלפל, כורכום</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">מטגנים בצל וירקות.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מוסיפים בשר ותבלינים.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מוסיפים רסק, מים וקורנפלור. מבשלים 15–20 דקות.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מסדרים את הבשר בתבנית.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">מוסיפים שכבת פירה מעל, יוצרים דוגמה עם מזלג.</div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-text">מזלפים שמן זית. אופים 20–30 דקות עד להשחמה.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- בורקס בשר -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p1"><img src="תמונה מספר 14 (2).jfif" alt="בורקס בשר"></div>
+      <div class="dish-name">בורקס בשר</div>
+    </div>
+    <div class="dish-body">
+      <div class="story-box">
+        <p>בורקס בשר הוא אחד המאכלים שתמיד נעלמים הכי מהר מהשולחן. ברגע שהוא יוצא מהתנור – כולם כבר מסביב.</p>
+        <p>השילוב של בצק עלים פריך עם בשר מתובל פשוט עובד כל פעם מחדש.</p>
+      </div>
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="pill">בצק עלים</span>
+            <span class="pill terra">½ קילו בשר טחון</span>
+            <span class="pill">בצל, שום</span>
+            <span class="pill green">מלח, פלפל, בהרט</span>
+            <span class="pill">ביצה לציפוי</span>
+            <span class="pill">שומשום</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">מפשירים בצק עלים במקרר.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מטגנים בצל ושום ומוסיפים בשר ותבלינים. מקררים.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">חותכים את הבצק לריבועים.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">ממלאים ומקפלים למשולשים.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">מורחים ביצה ומפזרים שומשום.</div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-text">אופים ב-200 מעלות כ-20 דקות עד הזהבה.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- שניצל -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div style="display:flex;flex-direction:column;gap:3px;">
+        <div class="dish-photos p3">
+          <img src="תמונה מספר 32.jpeg" alt="שניצל">
+          <img src="תמונה מספר 12.png" alt="שניצל">
+          <img src="תמונה מספר 2 (2).jpeg" alt="שניצל">
+        </div>
+        <img src="תמונה מספר 31.jpeg" alt="שניצל" style="width:100%;height:380px;object-fit:cover;border-radius:0;">
+      </div>
+      <div class="dish-name">שניצל</div>
+    </div>
+    <div class="dish-body">
+      <div class="story-box">
+        <p>שניצל עם פסטה הוא אחד המנהגים הכי קבועים אצלנו בבית בימי שישי. זה אולי נשמע פשוט, אבל עבורנו זו התחלה של סוף השבוע והזמן המשפחתי יחד.</p>
+        <p>הבית מתמלא בריחות של שניצלים מטוגנים ופסטה חמה, וכולם כבר מתכנסים סביב השולחן. זו מנה שחוזרת כל שבוע יחד עם השעועית והאורז, ודווקא בגלל זה היא כל כך מיוחדת.</p>
+      </div>
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="pill terra">1 קילו חזה עוף לשניצל</span>
+            <span class="pill">קמח</span>
+            <span class="pill">2 ביצים</span>
+            <span class="pill">פירורי לחם</span>
+            <span class="pill">שמן לטיגון</span>
+            <span class="pill green">כפית מלח</span>
+            <span class="pill green">כפית צ'ילי מתוק</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">טורפים ביצים עם מלח וצ'ילי מתוק.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מכינים קערה עם קמח וקערה עם פירורי לחם.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">טובלים כל שניצל בקמח, לאחר מכן בביצה ואז בפירורי לחם.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מחממים שמן במחבת.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">מטגנים עד להזהבה משני הצדדים.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- קובה בורגול -->
+  <div class="dish-card">
+    <div class="dish-card-header">
+      <div class="dish-photos p2">
+        <video src="סרטון 1.mp4" controls playsinline></video>
+        <img src="תמונה מספר 44.jpeg" alt="קובה בורגול">
+      </div>
+      <div class="dish-name">קובה בורגול</div>
+    </div>
+    <div class="dish-body">
+      <div class="story-box">
+        <p>קובה בורגול היא אחת המנות הכי מאתגרות להכנה אצלנו בבית. זו לא מנה שמכינים לבד – בדרך כלל כולם מתגייסים לעזור, וכל אחד לוקח תפקיד, כמעט כמו סרט נע.</p>
+        <p>יש בזה הרבה עבודה, סבלנות ודיוק, אבל דווקא זה מה שהופך אותה למיוחדת. ובסוף, אחרי כל ההשקעה, היא נעלמת מהשולחן בשנייה – כמו פיצוחים, מרוב שהיא טעימה.</p>
+      </div>
+      <div class="recipe-grid">
+        <div class="ingredients-box">
+          <h4>מצרכים</h4>
+          <div class="ingredients-pills">
+            <span class="ing-group">לבצק</span>
+            <span class="pill">בורגול דק (גרישה)</span>
+            <span class="pill">מים</span>
+            <span class="pill">⅓ כוס שמן</span>
+            <span class="pill">2 כוסות קמח</span>
+            <span class="pill green">מלח, פלפל</span>
+            <span class="ing-group">למילוי</span>
+            <span class="pill terra">בשר טחון</span>
+            <span class="pill terra">בצל קצוץ</span>
+            <span class="pill">שמן</span>
+            <span class="pill green">מלח, פלפל, בהרט</span>
+          </div>
+        </div>
+        <div class="steps-box">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">משרים את הבורגול במים כ-40 דקות. מסננים וסוחטים היטב.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מוסיפים שמן, קמח, מלח ופלפל. לשים עד לבצק נוח.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מטגנים בצל ושום עד להזהבה.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מוסיפים בשר ותבלינים, מבשלים עד מוכן. מקררים.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">לוקחים חתיכה מהבצק ומשטחים ביד.</div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-text">ממלאים בתערובת הבשר וסוגרים לצורת קובה.</div></div>
+            <div class="step"><div class="step-num">7</div><div class="step-text">מחממים שמן עמוק. מטגנים עד להזהבה מכל הצדדים.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 4 — מרקים ותבשילים
+══════════════════════════════════════════ -->
+<div id="tab-soups" class="tab-page">
+
+  <h2 class="section-heading"><span>🍲</span> מרקים ותבשילים</h2>
+  <p style="margin-bottom:28px;color:#6a4e37;font-size:0.97rem;">כל המרקים והתבשילים של המשפחה — ממבית סבא וסבתא ועד לבית שלנו.</p>
+
+  <div class="soup-grid">
+
+    <div class="soup-ref-card" onclick="showTab('savta')">
+      <img src="תמונה מספר 25.jpeg" alt="מרק שעועית">
+      <div class="src-body">
+        <div class="src-name">מרק שעועית ואורז</div>
+        <div class="src-origin">מבית סבא וסבתא</div>
+        <span class="src-tag">מרק · שישי · מסורת טורקית</span>
+      </div>
+    </div>
+
+    <div class="soup-ref-card" onclick="showTab('savta')">
+      <img src="תמונה מספר 27.jpg" alt="מרק חמד">
+      <div class="src-body">
+        <div class="src-name">מרק חמד</div>
+        <div class="src-origin">מבית סבא וסבתא</div>
+        <span class="src-tag">מרק חמוץ · עיראקי · עם קיבה</span>
+      </div>
+    </div>
+
+    <div class="soup-ref-card" onclick="showTab('savta')">
+      <img src="תמונה מספר 20.jpg" alt="קובה שוואנדר">
+      <div class="src-body">
+        <div class="src-name">קובה שוואנדר</div>
+        <div class="src-origin">מבית סבא וסבתא</div>
+        <span class="src-tag">מרק סלק · קובה · עיראקי</span>
+      </div>
+    </div>
+
+    <div class="soup-ref-card" onclick="showTab('savta')">
+      <img src="תמונה מספר 11.jpg" alt="קוסקוס">
+      <div class="src-body">
+        <div class="src-name">קוסקוס</div>
+        <div class="src-origin">מבית סבא וסבתא</div>
+        <span class="src-tag">תבשיל · ירקות · מסורתי</span>
+      </div>
+    </div>
+
+    <div class="soup-ref-card" onclick="showTab('savta')">
+      <img src="תמונה מספר 5.jpeg" alt="פילאף">
+      <div class="src-body">
+        <div class="src-name">פילאף</div>
+        <div class="src-origin">מבית סבא וסבתא</div>
+        <span class="src-tag">תבשיל · בשר · אורז · תנור</span>
+      </div>
+    </div>
+
+    <div class="soup-ref-card" onclick="showTab('savta')">
+      <img src="תמונה מספר 10.jpeg" alt="מפרום">
+      <div class="src-body">
+        <div class="src-name">מפרום תפוח אדמה</div>
+        <div class="src-origin">מבית סבא וסבתא</div>
+        <span class="src-tag">תבשיל ברוטב · ליבי</span>
+      </div>
+    </div>
+
+    <div class="soup-ref-card" onclick="showTab('home')">
+      <img src="תמונה מספר 29.jpeg" alt="מרק ירקות">
+      <div class="src-body">
+        <div class="src-name">מרק ירקות</div>
+        <div class="src-origin">מהבית שלנו</div>
+        <span class="src-tag">מרק · חורף · פשוט ומחמם</span>
+      </div>
+    </div>
+
+    <div class="soup-ref-card" onclick="showTab('home')">
+      <img src="תמונה מספר 42.jpeg" alt="בשר מפורק">
+      <div class="src-body">
+        <div class="src-name">בשר מפורק</div>
+        <div class="src-origin">מהבית שלנו</div>
+        <span class="src-tag">תבשיל · בשר · מומחיות אבא</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 5 — חגים ומנהגים
+══════════════════════════════════════════ -->
+<div id="tab-holidays" class="tab-page">
+
+  <div class="holiday-intro">
+    <h2>ארוחות חג ומנהגים</h2>
+    <p>במשפחה שלנו, ארוחות חג הן הרבה מעבר לאוכל — זה הזמן שבו כולם מתכנסים יחד, שומרים על המסורות, וצוחקים סביב השולחן. לכל חג יש את המאכלים והמנהגים שלו, והם חלק בלתי נפרד מהאווירה ומהזיכרונות שלנו.</p>
+  </div>
+
+  <h2 class="section-heading"><span>🍎</span> ברכות מרכזיות — פסח וראש השנה</h2>
+
+  <div class="holiday-grid">
+
+    <div class="holiday-mini-card">
+      <img src="תמונה מספר 33.jfif" alt="לוביה">
+      <div class="hmc-body">
+        <div class="hmc-name">לוביה</div>
+        <div class="hmc-pills">
+          <span class="pill">לוביה</span>
+          <span class="pill green">מלח, שמן</span>
+        </div>
+        <div style="margin-top:10px;font-size:0.82rem;color:#666;line-height:1.6;">מבשלים במים, מוסיפים מלח ושמן.</div>
+      </div>
+    </div>
+
+    <div class="holiday-mini-card">
+      <img src="תמונה מספר 34.jfif" alt="בשר ראש">
+      <div class="hmc-body">
+        <div class="hmc-name">בשר ראש</div>
+        <div class="hmc-pills">
+          <span class="pill">בשר ראש</span>
+          <span class="pill green">מלח, פלפל, פפריקה, כמון</span>
+        </div>
+        <div style="margin-top:10px;font-size:0.82rem;color:#666;line-height:1.6;">מכסים במים ותבלינים ומבשלים עד לריכוך.</div>
+      </div>
+    </div>
+
+    <div class="holiday-mini-card">
+      <img src="תמונה מספר 35 .jfif" alt="קישואים">
+      <div class="hmc-body">
+        <div class="hmc-name">קישואים</div>
+        <div class="hmc-pills">
+          <span class="pill">קישואים</span>
+          <span class="pill green">שמן, מלח</span>
+        </div>
+        <div style="margin-top:10px;font-size:0.82rem;color:#666;line-height:1.6;">חותכים לקוביות, מאדים עם שמן ומלח.</div>
+      </div>
+    </div>
+
+    <div class="holiday-mini-card">
+      <img src="תמונה מספר 36 .jfif" alt="חבושים">
+      <div class="hmc-body">
+        <div class="hmc-name">חבושים</div>
+        <div class="hmc-pills">
+          <span class="pill">חבושים</span>
+          <span class="pill">תפוח עץ</span>
+          <span class="pill">סוכר, מים</span>
+        </div>
+        <div style="margin-top:10px;font-size:0.82rem;color:#666;line-height:1.6;">מקלפים, מרתיחים, מוסיפים סוכר ומבשלים עד להשחמה.</div>
+      </div>
+    </div>
+
+    <div class="holiday-mini-card">
+      <img src="תמונה מספר 37 .jfif" alt="חרוסת">
+      <div class="hmc-body">
+        <div class="hmc-name">חרוסת</div>
+        <div class="hmc-pills">
+          <span class="pill">ממרח תמרים</span>
+          <span class="pill">סילאן</span>
+          <span class="pill green">קינמון</span>
+          <span class="pill">אגוזים קצוצים</span>
+        </div>
+        <div style="margin-top:10px;font-size:0.82rem;color:#666;line-height:1.6;">מערבבים את כל המרכיבים יחד.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- מנהג מלחמת ביצים -->
+  <div class="custom-box">
+    <h3>המנהג שלנו — מלחמת ביצים 🥚</h3>
+    <p>בפסח יש אצלנו מנהג מיוחד ומשעשע – "מלחמת ביצים". זה משחק שמכניס הרבה צחוק ואווירה טובה לשולחן. לפני שמתחילים, כל אחד מקשט את הביצה שלו, מה שהופך את המשחק לצבעוני וכיפי עוד יותר.</p>
+    <ol>
+      <li>לכל אחד יש ביצה קשה אחת.</li>
+      <li>בכל סיבוב שני אנשים מתמודדים אחד מול השני.</li>
+      <li>כל אחד בוחר אם להיות תוקף או נתקף.</li>
+      <li>התוקף מכה עם הביצה שלו בביצה של השני.</li>
+      <li>מי שהביצה שלו נשברת – יוצא מהסבב.</li>
+      <li>המנצח הוא זה שנשאר עם ביצה שלמה.</li>
+    </ol>
+  </div>
+
+  <div class="closing-video">
+    <video src="סרטון 2.mp4" controls playsinline style="max-height:400px;margin:0 auto;"></video>
+  </div>
+
+  <!-- מנות לצאת הצום -->
+  <h2 class="section-heading" style="margin-top:36px;"><span>✨</span> מנות לצאת הצום — יום כיפור</h2>
+
+  <div class="recipe-grid" style="margin-bottom:36px;">
+    <div class="dish-card" style="margin-bottom:0;">
+      <div class="dish-body" style="padding-top:20px;">
+        <div class="ingredients-box">
+          <h4>סלט ירקות חמוץ</h4>
+          <div class="ingredients-pills">
+            <span class="pill">עגבניות</span>
+            <span class="pill">מלפפונים</span>
+            <span class="pill">שום כתוש</span>
+            <span class="pill">חומץ</span>
+            <span class="pill green">נענע יבשה, מלח</span>
+            <span class="pill">מים קרים</span>
+          </div>
+        </div>
+        <div class="steps-box" style="margin-top:20px;">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">חותכים ירקות לקוביות קטנות.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מוסיפים שום, חומץ ותבלינים.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מוסיפים מעט מים קרים ומערבבים.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" style="margin-bottom:0;">
+      <div class="dish-body" style="padding-top:20px;">
+        <div class="ingredients-box">
+          <h4>עוף מטוגן</h4>
+          <div class="ingredients-pills">
+            <span class="pill terra">חלקי עוף</span>
+            <span class="pill">קמח</span>
+            <span class="pill">שמן</span>
+            <span class="pill green">מלח, פלפל שחור</span>
+          </div>
+        </div>
+        <div class="steps-box" style="margin-top:20px;">
+          <h4>אופן הכנה</h4>
+          <div class="steps-timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-text">מרתיחים את העוף במים או מרק.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">מוציאים ומייבשים.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">מצפים בתערובת של קמח ותבלינים.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">מטגנים עד להזהבה.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- סיום + גלריה -->
+  <h2 class="section-heading"><span>📸</span> גלריה משפחתית</h2>
+
+  <div class="closing-gallery">
+    <img src="תמונה מספר 39.jpeg" alt="">
+    <img src="תמונה מספר 23.jpeg" alt="">
+    <img src="תמונה מספר 18.jpeg" alt="">
+    <img src="תמונה מספר 49.jpeg" alt="">
+    <img src="תמונה מספר 48.jpeg" alt="">
+    <img src="תמונה מספר 47.jpeg" alt="">
+    <img src="תמונה מספר 46.jpeg" alt="">
+    <img src="תמונה מספר 45.jpeg" alt="">
+  </div>
+
+  <div class="closing-video">
+    <video src="סרטון 3.mp4" controls playsinline></video>
+  </div>
+
+  <div class="conclusion">
+    <p>לאורך העבודה על ספר המתכונים הזה הבנתי עד כמה האוכל הוא חלק משמעותי מהחיים שלנו וכמה הוא משמח אותנו ומאחד בינינו. זה לא רק מה שאנחנו אוכלים, אלא כל מה שמסביב – האנשים, הזיכרונות והחוויות.</p>
+    <p>דרך המתכונים גיליתי מחדש את הסיפורים של המשפחה, את המסורות שעוברות מדור לדור, ואת הדברים הקטנים שהופכים את הבית למה שהוא. כל מאכל הוא לא רק מתכון, אלא סיפור.</p>
+    <p>האוכל לדעתי הוא גם דרך לבטא אהבה – השקעה, נתינה וזמן שמוקדש לאחרים. זה מה שמקרב בינינו ויוצר תחושת שייכות.</p>
+    <p>והלוואי שהבית שלנו יהיה תמיד מלא בכל טוב ובארוחות טובות ותמיד הבית יהיה פתוח לארח ולשמח.</p>
+  </div>
+
+</div>
+
+<script>
+  function showTab(name) {
+    // Hide all pages
+    document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+
+    // Show target
+    document.getElementById('tab-' + name).classList.add('active');
+
+    // Mark button active
+    const buttons = document.querySelectorAll('nav button');
+    const map = { intro: 0, savta: 1, home: 2, soups: 3, holidays: 4 };
+    if (map[name] !== undefined) buttons[map[name]].classList.add('active');
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
